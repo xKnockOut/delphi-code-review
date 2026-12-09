@@ -58,6 +58,13 @@ net tests, steps, effort, risks, alternatives) and a recommended roadmap.
   conventions. Without it, the skill falls back to file tools and says so in the report.
 - Git is optional (needed for hotspots, impact analysis and the mutation probe).
 
+## Privacy
+
+The plugin is text instructions only: no scripts, no MCP servers, no service of its own. It
+reads your project files, writes only `CODE-REVIEW.md` and `CODE-REVIEW-METRICS.csv` into
+your project and sends nothing anywhere itself. Atlas, if you use it, runs locally as its
+own program. Details: [PRIVACY.md](PRIVACY.md).
+
 ## Installation
 
 ### As a plugin (recommended)
