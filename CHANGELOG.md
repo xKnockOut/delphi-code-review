@@ -17,4 +17,9 @@ Initial release.
   `categories.md` (the twelve categories) and `report-template.md` (report template, writing
   rules, chat reply). After a conversation is compacted Claude Code keeps only the start of
   an invoked skill, so the long reference parts live in files the skill reads when needed.
-- Plugin manifest, marketplace file, example report, README and this changelog.
+- Uses the tools of Atlas 2.4 where available (metrics, architecture, hotspots, impact and
+  affected tests, unused code, documentation coverage, TODOs, rationale comments, mutants,
+  test case suggestions), with the manual steps as fallback. Without Atlas the report says so
+  and points to the Atlas releases; the skill never installs Atlas itself.
+- Plugin manifest, marketplace file, example report, README, privacy page and this
+  changelog.
