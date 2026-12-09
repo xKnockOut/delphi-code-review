@@ -53,7 +53,7 @@ net tests, steps, effort, risks, alternatives) and a recommended roadmap.
 
 - Claude Code.
 - Works with plain file tools (Glob/Grep/Read).
-- **Optional: Atlas** (a Delphi MCP server named `atlas`). If available, the skill uses it
+- **Optional: Atlas** (an MCP server named `atlas`). If available, the skill uses it
   for diagnostics, unit outlines, references, call hierarchies, form file info and project
   conventions. Without it, the skill falls back to file tools and says so in the report.
 - Git is optional (needed for hotspots, impact analysis and the mutation probe).
@@ -75,16 +75,43 @@ uses it automatically when you ask for a review of Delphi code.
 Copy `plugins/delphi-code-review/skills/delphi-code-review/` to `~/.claude/skills/`
 (for all projects) or to `.claude/skills/` in your project.
 
+## Updating
+
+Claude Code does not update third-party marketplaces automatically unless you turn that on.
+To get a new version, run in your shell:
+
+```
+claude plugin update delphi-code-review@xknockout-delphi
+```
+
+or, inside a session, `/plugin marketplace update xknockout-delphi`. To update
+automatically, open `/plugin`, select this marketplace under **Marketplaces** and turn on
+auto-update. If you installed the skill manually, copy the folder again.
+
+Changes are listed in the [changelog](CHANGELOG.md).
+
 ## Usage
 
-Run it as a slash command with the mode and the project:
+Run it as a slash command, optionally with a mode and a target:
+
+```
+/delphi-code-review:delphi-code-review [mode] [target]
+```
+
+- `mode`: `full`, `delta`, `pre-commit` or `single` (case-insensitive). Without a mode the
+  skill picks Delta if an earlier report exists, otherwise Full.
+- `target`: a path (`src/Core`, `Main.pas`), a symbol for single-finding mode
+  (`TMyGrid.Paint`) or a GitHub repository as `owner/repo`. Without a target the project in
+  the working directory is reviewed.
 
 ```
 /delphi-code-review:delphi-code-review Full xKnockOut/Atlas-IDE-Expert
+/delphi-code-review:delphi-code-review full src/Core
+/delphi-code-review:delphi-code-review pre-commit
+/delphi-code-review:delphi-code-review single TMyGrid.Paint
 ```
 
-(If you installed the skill manually, the command is `/delphi-code-review`.) Modes:
-`Full`, `Delta`, `Pre-commit`, `Single finding`.
+(If you installed the skill manually, the command is `/delphi-code-review`.)
 
 Or just ask in plain language:
 

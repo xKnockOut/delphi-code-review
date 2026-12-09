@@ -58,6 +58,26 @@ In pre-commit and single-finding mode the full depth per place still applies - o
 is smaller, not the care. If something bigger shows up (architecture, systematic issues),
 mention it in one sentence and offer a full review instead of silently widening the scope.
 
+### Arguments (slash command)
+
+When the skill is started as a slash command, the text after the command (usually appended
+as `ARGUMENTS: …` at the end of this skill) reads as `[mode] [target]`:
+
+- **Mode** (optional, case-insensitive): `full`, `delta`, `pre-commit` or `single`. If the
+  first word is none of these, there is no mode argument: decide the mode by the rule above
+  and treat the whole text as target.
+- **Target** (optional) - what to review:
+  - a path: file, directory or project file (`src/Core`, `Main.pas`, `MyApp.dproj`)
+  - a symbol, mainly for single-finding mode (`TMyGrid.Paint`)
+  - a GitHub repository as `owner/repo`: review the checkout whose `origin` remote matches -
+    the working directory first, then other checkouts available in the session. If there is
+    none, clone it if the session can; if that fails, say so and ask for the path instead of
+    reviewing something else.
+  - nothing: the project in the working directory
+- Anything after that is free text, for example a focus ("mainly performance", see phase 0).
+
+Examples: `full`, `pre-commit`, `full src/Core`, `single TMyGrid.Paint`, `delta owner/repo`.
+
 ### Impact analysis (pre-commit, delta, single finding)
 
 A change is as risky as what depends on it - not as large as the diff. So before the actual
@@ -339,7 +359,9 @@ Look for them:
   `TSQLDataSet` + `TClientDataSet` + `TDataSetProvider` loading everything instead of using
   `PacketRecords`.
 - FireDAC: `FetchOptions` (`Mode`, `RowsetSize`) unsuitable for the data volume; missing
-  Array DML for bulk inserts; `ResourceOptions.SilentMode` / cursor settings in loops.
+  Array DML for bulk inserts; many small statements in a tight loop without
+  `ResourceOptions.SilentMode := True` (FireDAC otherwise shows the wait cursor around
+  potentially long-running actions, which slows such loops down).
 
 **General**
 - Algorithmic complexity: nested loops over lists where a dictionary would do; linear search
