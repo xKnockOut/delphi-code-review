@@ -7,6 +7,8 @@
   },
   "homepage": "https://github.com/xKnockOut/delphi-code-review",
   "repository": "https://github.com/xKnockOut/delphi-code-review",
+  "documentationUrl": "https://github.com/xKnockOut/delphi-code-review#readme",
+  "supportUrl": "https://github.com/xKnockOut/delphi-code-review/issues",
   "license": "MIT",
   "keywords": [
     "delphi",
