@@ -1,0 +1,14 @@
+{
+  "name": "xknockout-delphi",
+  "description": "Delphi / Object Pascal skills for Claude Code",
+  "owner": {
+    "name": "xKnockOut"
+  },
+  "plugins": [
+    {
+      "name": "delphi-code-review",
+      "source": "./plugins/delphi-code-review",
+      "description": "Structured Delphi / Object Pascal code review with detailed Markdown report"
+    }
+  ]
+}
