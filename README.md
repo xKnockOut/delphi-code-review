@@ -77,6 +77,17 @@ Copy `plugins/delphi-code-review/skills/delphi-code-review/` to `~/.claude/skill
 
 ## Usage
 
+Run it as a slash command with the mode and the project:
+
+```
+/delphi-code-review:delphi-code-review Full xKnockOut/Atlas-IDE-Expert
+```
+
+(If you installed the skill manually, the command is `/delphi-code-review`.) Modes:
+`Full`, `Delta`, `Pre-commit`, `Single finding`.
+
+Or just ask in plain language:
+
 ```
 Review the unit Main.pas
 Do a full review of this project
