@@ -37,9 +37,9 @@ The plugin ships no code of its own that runs on your machine.
 ## Atlas (optional)
 
 If you have set up Atlas yourself, the skill uses its tools. Atlas is a separate product and
-not part of this plugin. In its standard setup Claude Code starts the Atlas server as a local
-program on your machine (`AtlasServer.exe`, connected over standard input/output), so the
-data stays on your computer. The skill passes it file paths, unit and symbol names and, for
+not part of this plugin. Claude Code starts the Atlas server as a local program on the
+machine where Claude Code itself runs (on Windows or Linux), connected over standard
+input/output, so the data stays on that machine. The skill passes it file paths, unit and symbol names and, for
 checking proposals, short code sketches. What Atlas itself does with data is described by
 Atlas.
 
