@@ -53,9 +53,12 @@ net tests, steps, effort, risks, alternatives) and a recommended roadmap.
 
 - Claude Code.
 - Works with plain file tools (Glob/Grep/Read).
-- **Optional: Atlas** (an MCP server named `atlas`). If available, the skill uses it
-  for diagnostics, unit outlines, references, call hierarchies, form file info and project
-  conventions. Without it, the skill falls back to file tools and says so in the report.
+- **Optional: [Atlas](https://github.com/xKnockOut/Atlas-IDE-Expert/releases)** (an MCP server
+  named `atlas`, in older versions `delphi`). If available, the skill uses it for diagnostics,
+  metrics, architecture and dependencies, hotspots, impact analysis and affected tests,
+  unused code, documentation coverage, mutants for test checks, form file info and project
+  conventions. Without it, the skill falls back to file tools and says so in the report. The
+  skill never installs Atlas itself.
 - Git is optional (needed for hotspots, impact analysis and the mutation probe).
 
 ## Privacy

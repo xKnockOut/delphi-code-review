@@ -100,11 +100,14 @@ review, determine who the change affects and prioritise accordingly:
    the commit of the last report, if recorded) derive the affected methods, properties, types
    and constants. Classify each: **signature/public API**, **behaviour** (body changed) or
    **purely internal** (private, local).
-2. **Find dependents**: with Atlas `find_references` and `get_call_hierarchy` (callers, two
-   levels up); for published properties and event handlers also form files (`.dfm`/`.fmx`, `get_dfm_info`).
-   Without Atlas: `Grep` for the identifier across `.pas`, `.dfm` and `.fmx`.
-3. **Check test coverage**: is the symbol (or a direct caller) referenced from a test unit
-   (DUnitX fixtures, test project)? Mark changed symbols without any test reference.
+2. **Find dependents**: with Atlas `get_impact` per changed symbol (callers, overrides,
+   interface implementations and form bindings over several levels, plus the affected DUnitX
+   tests); for the whole change at once `get_affected_tests`. Older Atlas versions:
+   `find_references`, `get_call_hierarchy` and `get_dfm_info`. Without Atlas: `Grep` for the
+   identifier across `.pas`, `.dfm` and `.fmx`.
+3. **Check test coverage**: is the symbol (or a direct caller) reached by a test (the tests
+   `get_impact` / `get_affected_tests` name, or a reference from a DUnitX test unit)? Mark
+   changed symbols without any test.
 4. **Rate the risk**: high for signature changes on public API, changes to streaming/published
    properties, more than 20 references or more than 5 affected units, behaviour changes
    without test reference; otherwise normal.
@@ -138,11 +141,12 @@ rank or diagnostics. A review that drowns in reading 80 units delivers no insigh
 
 ### Phase 1 - Capture the project
 
-**With Atlas (preferred).** If Atlas (an MCP server named `atlas`) is available - tools appear as
-`mcp__atlas__<tool>` or, via the Atlas plugin, `mcp__plugin_atlas_atlas__<tool>` - load its usage
-skill if one exists, then:
+**With Atlas (preferred).** If Atlas (an MCP server named `atlas`, in older versions `delphi`)
+is available - tools appear as `mcp__atlas__<tool>`, `mcp__delphi__<tool>` or, via the Atlas
+plugin, `mcp__plugin_atlas_atlas__<tool>` - load its usage skill if one exists, then:
 
-1. Read the resource `atlas://conventions` - rule profile, naming conventions and active
+1. Read the resource `atlas://conventions` (older versions: `delphi://conventions`) - rule
+   profile, naming conventions and active
    checks of the project. The review judges against *these* conventions, not general
    preferences. Deviations from the project's own rules weigh more than deviations from some
    style guide.
@@ -158,6 +162,18 @@ skill if one exists, then:
    code inventory (symbols with zero references).
 6. `get_dfm_info` / `get_component_info` for forms and components - event handlers,
    component trees, property values, fixed pixel values.
+7. Where the Atlas version offers them, prefer these tools to the manual steps below:
+   `get_metrics` (method metrics incl. cognitive complexity), `get_architecture` and
+   `get_unit_dependencies` (subsystems, cycles, dependency direction), `get_hotspots` (also
+   with section `coupling`), `find_unused_code`, `get_doc_coverage`, `get_todos`,
+   `get_rationale` (`// WHY:` / `// HACK:` comments: documented workarounds), `get_last_tests`
+   and `query_code` for targeted questions ("classes where inherits TForm and methods > 40").
+   Name the tool behind each number in the report.
+
+**Atlas missing.** Do not download, install or start Atlas yourself. Say once in the report
+header and in the appendix under "not checked" that the review ran without Atlas, which
+checks were therefore less precise, and that Atlas is available at
+<https://github.com/xKnockOut/Atlas-IDE-Expert/releases>.
 
 **Without Atlas.** `Glob` for `**/*.pas`, `**/*.dpr`, `**/*.dpk`, `**/*.dfm`, `**/*.fmx`, `**/*.dproj`;
 `Grep` for `uses` sections, class declarations, `with` blocks, `try`/`finally` ratio,
@@ -165,7 +181,8 @@ skill if one exists, then:
 `CoInitialize`, `CreateFile`, `GetDC`, `Sleep`, `{$WARN`, `Assigned(` etc.; `Read`
 selectively for units that stand out. The questions of phase 2 apply unchanged.
 
-**Collect metrics.** Build a metrics table from the outlines or via script:
+**Collect metrics.** With Atlas take them from `get_metrics`, `get_architecture` and
+`get_unit_dependencies`; otherwise build the table from the outlines or via script:
 
 - per unit: lines, types, methods, `uses` in interface/implementation, fan-in (how many units
   use it, via `find_references` or `Grep`), fan-out, diagnostic findings
@@ -180,7 +197,8 @@ prioritisation traceable; "feels big" does not.
 
 **Hotspots from Git history** (only if a repository exists). Size alone says little: a
 large, stable unit is harmless; a complex unit that changes all the time is where the next
-bugs will come from. Therefore:
+bugs will come from. With Atlas use `get_hotspots` (units or methods; section `coupling` for
+change coupling) and `get_symbol_history` for single methods. Otherwise:
 
 - Change frequency per file for the last 12 months (young projects: whole history):
   `git log --since="12 months ago" --format= --name-only -- "*.pas" | sort | uniq -c | sort -rn`.

@@ -289,9 +289,9 @@ Findings go under prefix S, on architecture level under A.
   release builds, version number in the bug report.
 
 **Dead code**
-- Methods, properties, fields, constants and types without use: with Atlas `find_references`
-  with zero hits (for published properties and event handlers check DFMs first -
-  `get_dfm_info`). Without Atlas: `Grep` for the identifier across all `.pas`, `.dfm` and `.fmx`.
+- Methods, properties, fields, constants and types without use: with Atlas `find_unused_code`
+  (or `find_references` with zero hits; for published properties and event handlers check
+  DFMs first - `get_dfm_info`). Without Atlas: `Grep` for the identifier across all `.pas`, `.dfm` and `.fmx`.
 - Unused units in `uses` (compiler hint H2443 or Atlas rule), especially those forcing
   unnecessary dependencies or package `requires`.
 - Unreachable branches (`if False`, `case` on constants, code after `Exit`/`raise`),
@@ -368,7 +368,9 @@ the cause** - including how to verify the suspicion (breakpoint, log, `get_call_
 test). If the cause cannot be determined, say so and name the information needed instead of
 guessing. A deliberate, documented workaround for a known VCL/FMX/RTL/third-party problem is
 **not** symptom patching - mark it as "documented workaround" and only check whether it is
-still needed.
+still needed. With Atlas, `get_rationale` lists the `// WHY:` / `// HACK:` comments of a unit
+or symbol: a workaround with such a reason (and an issue or ADR number) is documented, one
+without is a W finding.
 
 In the chat after delivery list the W findings **separately**, not just in the report.
 
@@ -404,8 +406,9 @@ stability.
 - **Layering**: is there a recognisable separation of UI (forms), logic and data access? Or
   does the form call SQL directly? For components: separation of runtime and design code
   (two packages)?
-- **Dependency direction**: sketch a dependency graph with Atlas (`get_unit_outline` →
-  `uses`, `find_references`) or `Grep`. Name cycles. Check whether low-level units (helpers,
+- **Dependency direction**: sketch a dependency graph with Atlas (`get_architecture` for
+  subsystems, central units and cycles, `get_unit_dependencies` per unit; older versions
+  `get_unit_outline` → `uses`, `find_references`) or `Grep`. Name cycles. Check whether low-level units (helpers,
   data access) depend on high-level units (forms) - that is always the wrong way round.
 - **Coupling**: fan-in/fan-out from the metrics table, change coupling from the Git history.
   Which units know too many others? Which class is referenced from everywhere? Are there
@@ -466,7 +469,9 @@ count tests, read the tests of the affected units and check for these patterns:
 
 **Mutation probe** (only on suspicion and only with a clean working tree): for a suspicious
 test, make a targeted change in the code under test (invert a condition, change a return
-value, comment out a line), build and run the tests, revert the change immediately. If the
+value, comment out a line), build and run the tests, revert the change immediately. With
+Atlas, `get_mutants` names suitable changes for a unit or routine, and `build_project` plus
+`run_tests` build and run the tests; one mutant at a time, each reverted before the next. If the
 test stays green, it is demonstrably ineffective. Check `git status` first - with
 uncommitted changes do not run the probe, report as "assumption" only. Always revert with
 `git checkout -- <file>` and verify the revert (`git status`). Without a repository or
@@ -481,7 +486,8 @@ critical logic is severity High, otherwise Medium. Test findings go under prefix
 - Can logic be called without a running form and without a database? Are dependencies passed
   in (constructor/interface) or fetched globally?
 - Which of the findings could be secured with a test **before** refactoring? Plan these tests
-  in the roadmap as the first step before risky changes.
+  in the roadmap as the first step before risky changes. With Atlas, `suggest_test_cases`
+  gives boundary cases of a routine in DUnitX `[TestCase]` form; name them in the safety net.
 - For components: is there a demo/test project covering all properties and events? Can
   painting be tested without the designer (offscreen bitmap)?
 
@@ -540,14 +546,16 @@ build, install and maintain the project.
 
 - **XML doc comments** (`/// <summary>`) on public and published elements, especially for
   components: properties, events, methods. Delphi shows these in Help Insight - for
-  components used by third parties this is mandatory.
+  components used by third parties this is mandatory. With Atlas, `get_doc_coverage` gives the
+  share and the gaps ordered by references.
 - **Unit header**: purpose of the unit, dependencies, usage example if useful.
 - **Comments explaining the why** vs. comments repeating the code (`// increment counter`
   above `Inc(I)`). The latter are noise and are named as such.
 - **Outdated comments**: comment describes behaviour the code no longer has. Watch for this
   actively while reading.
 - **Commented-out code**: belongs in version control, not in the file.
-- **TODO/FIXME/HACK**: collect, count, highlight the oldest or most dangerous. Also check
+- **TODO/FIXME/HACK**: collect (with Atlas `get_todos`), count, highlight the oldest or most
+  dangerous. Also check
   `HACK` and `workaround` comments in category 7.
 - **README / doc files**: is there an installation guide for packages, an overview of the
   components, examples, a changelog? For a component package a list "component - purpose -
