@@ -1,6 +1,6 @@
 {
   "name": "delphi-code-review",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Structured code review for Delphi / Object Pascal projects with a detailed Markdown report, metrics history, impact analysis, hotspots, test quality checks and improvement concepts.",
   "author": {
     "name": "xKnockOut"

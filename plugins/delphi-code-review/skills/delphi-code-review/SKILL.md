@@ -17,9 +17,9 @@ important points and a pointer to the file.
 This skill has two more files in its folder. Read them with the Read tool at these points,
 **in every mode**, and read each in full:
 
-- [`categories.md`](categories.md) - the twelve categories with their guiding questions.
+- `categories.md` (in this folder) - the twelve categories with their guiding questions.
   Read it before phase 2 (pre-commit and single finding: before you check anything).
-- [`report-template.md`](report-template.md) - the report template, how to write it and the
+- `report-template.md` (in this folder) - the report template, how to write it and the
   chat reply. Read it before you write the report or the chat reply.
 
 If the conversation was compacted and their content is no longer in front of you, read them
@@ -170,10 +170,10 @@ plugin, `mcp__plugin_atlas_atlas__<tool>` - load its usage skill if one exists, 
    and `query_code` for targeted questions ("classes where inherits TForm and methods > 40").
    Name the tool behind each number in the report.
 
-**Atlas missing.** Do not download, install or start Atlas yourself. Say once in the report
-header and in the appendix under "not checked" that the review ran without Atlas, which
-checks were therefore less precise, and that Atlas is available at
-<https://github.com/xKnockOut/Atlas-IDE-Expert/releases>.
+**Atlas missing.** Never set up or start Atlas yourself. Say once in the report header and
+in the appendix under "not checked" that the review ran without Atlas, which checks were
+therefore less precise, and that Atlas is a separate tool the user can add (project
+Atlas-IDE-Expert by xKnockOut).
 
 **Without Atlas.** `Glob` for `**/*.pas`, `**/*.dpr`, `**/*.dpk`, `**/*.dfm`, `**/*.fmx`, `**/*.dproj`;
 `Grep` for `uses` sections, class declarations, `with` blocks, `try`/`finally` ratio,
@@ -225,7 +225,7 @@ category 10.
 
 ### Phase 2 - Check by category
 
-First read [`categories.md`](categories.md) in full. Then go through each category with its
+First read `categories.md` (in this folder) in full. Then go through each category with its
 guiding questions. Not every question leads to a
 finding; a category without findings is still mentioned in the report as "checked, nothing
 significant", so the user knows it was looked at.
@@ -259,7 +259,7 @@ checked". In pre-commit mode only for critical findings.
 
 ### Phase 4 - Write report, log metrics, deliver
 
-Read [`report-template.md`](report-template.md) in full. Write the report following its
+Read `report-template.md` (in this folder) in full. Write the report following its
 template, save it as `CODE-REVIEW.md` and hand it over.
 
 **Metrics history.** Additionally append a line to `CODE-REVIEW-METRICS.csv` in the project

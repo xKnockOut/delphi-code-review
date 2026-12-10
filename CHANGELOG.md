@@ -6,6 +6,15 @@ Note for releases: raise `version` in
 `plugins/delphi-code-review/.claude-plugin/plugin.json` with every change to the plugin
 after 1.0.0. Installed copies only update when that number changes.
 
+## 1.0.1 - 2026-12-10
+
+### Changed
+
+- Plugin files contain no web addresses, install commands or the word "download" any more,
+  as Anthropic's directory policy asks: the plugin README points to the repository README,
+  the skill names Atlas without a link, and the references to `categories.md` and
+  `report-template.md` are plain file names instead of Markdown links.
+
 ## 1.0.0 - 2026-12-09
 
 Initial release.
