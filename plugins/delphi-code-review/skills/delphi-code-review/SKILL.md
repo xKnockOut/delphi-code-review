@@ -65,7 +65,7 @@ otherwise Full.
 |---|---|---|---|
 | **Full** | Project/unit without earlier report; "complete review" | All categories, all phases, concepts, roadmap | `CODE-REVIEW` report, detailed |
 | **Delta** | an earlier `CODE-REVIEW` report exists in the project; "what has changed" | Like Full, but building on the old report (section "Delta review") | New dated report |
-| **Pre-commit** | "quick look", "before commit", "quick check", only changed files | Only changed/named files (`git diff --name-only`, `git status` or user input) plus impact analysis; only severity Critical and High; all categories but without metrics, concepts and roadmap; W findings always | Short report in chat (list with locations); file only on request |
+| **Pre-commit** | "quick look", "before commit", "quick check", only changed files | Only changed/named files (uncommitted and staged changes in version control, or user input) plus impact analysis; only severity Critical and High; all categories but without metrics, concepts and roadmap; W findings always | Short report in chat (list with locations); file only on request |
 | **Single finding** | "only look at this method/class", a concrete question about one place | Only the named place and its direct callers/callees (`get_call_hierarchy`) | Chat answer with findings and concrete proposal; file only on request |
 
 In pre-commit and single-finding mode the full depth per place still applies - only the scope
@@ -96,8 +96,8 @@ Examples: `full`, `pre-commit`, `full src/Core`, `single TMyGrid.Paint`, `delta 
 A change is as risky as what depends on it - not as large as the diff. So before the actual
 review, determine who the change affects and prioritise accordingly:
 
-1. **Determine changed symbols**: from `git diff` (pre-commit: against `HEAD`; delta: against
-   the commit of the last report, if recorded) derive the affected methods, properties, types
+1. **Determine changed symbols**: from the version control diff (pre-commit: against the last
+   commit; delta: against the commit of the last report, if recorded) derive the affected methods, properties, types
    and constants. Classify each: **signature/public API**, **behaviour** (body changed) or
    **purely internal** (private, local).
 2. **Find dependents**: with Atlas `get_impact` per changed symbol (callers, overrides,
@@ -145,8 +145,8 @@ rank or diagnostics. A review that drowns in reading 80 units delivers no insigh
 is available - tools appear as `mcp__atlas__<tool>`, `mcp__delphi__<tool>` or, via the Atlas
 plugin, `mcp__plugin_atlas_atlas__<tool>` - load its usage skill if one exists, then:
 
-1. Read the resource `atlas://conventions` (older versions: `delphi://conventions`) - rule
-   profile, naming conventions and active
+1. Read Atlas's `conventions` resource (list the server's resources and pick the one named
+   `conventions`) - rule profile, naming conventions and active
    checks of the project. The review judges against *these* conventions, not general
    preferences. Deviations from the project's own rules weigh more than deviations from some
    style guide.
@@ -201,7 +201,7 @@ bugs will come from. With Atlas use `get_hotspots` (units or methods; section `c
 change coupling) and `get_symbol_history` for single methods. Otherwise:
 
 - Change frequency per file for the last 12 months (young projects: whole history):
-  `git log --since="12 months ago" --format= --name-only -- "*.pas" | sort | uniq -c | sort -rn`.
+  count, per unit, the commits that changed it, from the version control history.
   Exclude pure formatting, renaming or mass commits (headers, encoding) where possible,
   otherwise they distort the picture.
 - **Hotspot score** = rank by change frequency × rank by complexity (sum or max of cyclomatic
@@ -210,8 +210,7 @@ change coupling) and `get_symbol_history` for single methods. Otherwise:
 - **Change coupling**: files that are changed together unusually often (e.g. in more than half
   of their commits) although there is no direct `uses` relation hint at hidden coupling
   (duplicate, shared knowledge, missing abstraction) - candidate for category 8 or 9.
-- Optional: mark files with many "fix" commits (`git log --grep="fix" -i`) as defect
-  hotspots.
+- Optional: mark files with many commits whose message mentions a fix as defect hotspots.
 
 Without a repository or with a very short history this step is skipped; it is then listed in
 the appendix under "not checked".
@@ -220,7 +219,7 @@ the appendix under "not checked".
 (Debug/Release), range/overflow checking in Debug, warnings (as errors? switched off?),
 `LIBSUFFIX`, platforms (Win32/Win64), search paths, version info, `requires` list. Plus
 `.gitignore`, README, changelog, installation guide, DFM format (text/binary) and the state of
-the working tree (`git status`, if a repository exists). Findings from this belong in
+the working tree (uncommitted changes, if a repository exists). Findings from this belong in
 category 10.
 
 ### Phase 2 - Check by category
@@ -343,5 +342,5 @@ assumption (e.g. "probably hot path", "probably Sender is always a TButton", "pr
 from several threads", "suspected cause of the workaround"), say so explicitly. Better write
 "probably" than claim something false.
 
-Findings that are pure taste and do not violate `atlas://conventions` are clearly marked as
+Findings that are pure taste and do not violate the project's Atlas conventions are clearly marked as
 "style question" or left out.
