@@ -44,13 +44,13 @@ them by chance:
   of old values, or silent ignoring?
 - Writing: atomic (temp file + rename), or can a crash while saving destroy the
   configuration? Concurrent access by several instances?
-- Secrets (passwords, tokens) in plain text - see also security; mention DPAPI
+- Secrets (passwords, access keys) in plain text - see also security; mention DPAPI
   (`CryptProtectData`) as an alternative.
 - Environment dependencies: fixed paths, drive letters, assumptions about installed software,
   network drives, rights.
 
 **External calls and failure behaviour**
-- Database connections, HTTP clients (`TNetHTTPClient`, Indy), sockets, COM servers: is there
+- Database connections, network clients (`TNetHTTPClient`, Indy), sockets, COM servers: is there
   an explicit timeout (connect and response), or does the code rely on defaults - which may
   mean "wait forever" and a frozen UI?
 - What happens when the dependency fails: lost DB connection, server not reachable, file
@@ -63,7 +63,7 @@ them by chance:
 - Plain-text passwords or keys in INI, registry, DFM, constants.
 - `ShellExecute`/`CreateProcess`/`WinExec` with unchecked parameters.
 - Buffer operations with `PChar`, `Move`, `FillChar`, `StrCopy` without length checks.
-- `Random` for tokens/IDs instead of cryptographic randomness.
+- `Random` for secret keys or IDs instead of cryptographic randomness.
 - Deserialisation or DFM streaming of foreign data.
 
 ### 2. Performance (prefix P)
@@ -99,7 +99,7 @@ Look for them:
   paths.
 
 **Non-UI and server code**
-- Per-request creation of expensive objects (connections, HTTP clients, regex, JSON
+- Per-request creation of expensive objects (connections, network clients, regex, JSON
   serialisers) instead of pooling or reuse.
 - Logging or string formatting in hot request paths without level check.
 - Blocking calls in request handlers without timeout; unbounded queues or caches.
@@ -113,7 +113,7 @@ Look for them:
 - dbExpress: unidirectional cursors where code tries to scroll back;
   `TSQLDataSet` + `TClientDataSet` + `TDataSetProvider` loading everything instead of using
   `PacketRecords`.
-- FireDAC: `FetchOptions` (`Mode`, `RowsetSize`) unsuitable for the data volume; missing
+- FireDAC: row retrieval options (`Mode`, `RowsetSize`) unsuitable for the data volume; missing
   Array DML for bulk inserts; many small statements in a tight loop without
   `ResourceOptions.SilentMode := True` (FireDAC otherwise shows the wait cursor around
   potentially long-running actions, which slows such loops down).
@@ -149,7 +149,7 @@ thoroughly. Especially important for IDE plugins and background indexers.
 - Thread cancellation: `Terminate` is set but `Terminated` never checked; waiting without
   timeout; thread not terminated in a form's destructor.
 - Race conditions on cancel/restart (old run delivers its result after the new start -
-  generation counter or cancellation token missing).
+  generation counter or cancellation flag missing).
 - `TTask`/`TParallel` without exception handling (exceptions vanish or appear at `Wait`).
 - Non-thread-safe RTL objects shared (`TStringList`, `TDictionary`, DB connections,
   `FormatSettings`).
@@ -224,7 +224,7 @@ Memory leaks are well known; the other resources are often overlooked.
   problems). Always name them; severity depends on complexity.
 - Long parameter lists (> 5) - sign of a missing record or object.
 - God objects: forms or data modules mixing business logic, data access and UI. The most
-  common topic in VCL and FMX applications; in servers the equivalent is the web module or
+  common topic in VCL and FMX applications; in servers the equivalent is the request module or
   resource class doing everything.
 - Logic in event handlers (`Button1Click` with 200 lines) instead of callable methods.
 
@@ -484,7 +484,7 @@ critical logic is severity High, otherwise Medium. Test findings go under prefix
 
 **Testability**
 - Can logic be called without a running form and without a database? Are dependencies passed
-  in (constructor/interface) or fetched globally?
+  in (constructor/interface) or taken from globals?
 - Which of the findings could be secured with a test **before** refactoring? Plan these tests
   in the roadmap as the first step before risky changes. With Atlas, `suggest_test_cases`
   gives boundary cases of a routine in DUnitX `[TestCase]` form; name them in the safety net.
