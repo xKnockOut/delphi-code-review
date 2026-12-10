@@ -7,7 +7,8 @@ concepts.
 
 - **Command:** `/delphi-code-review:delphi-code-review [mode] [target]`
 - **Modes:** full, delta, pre-commit, single finding
-- **Skill files:** `skills/delphi-code-review/SKILL.md`, `categories.md`, `report-template.md`
+- **Skill files:** the skill instructions, the twelve review categories and the report
+  template, all in the skill folder
 - **Documentation, examples and changes:** in the README and changelog of the repository
   this plugin comes from
 - **License:** MIT

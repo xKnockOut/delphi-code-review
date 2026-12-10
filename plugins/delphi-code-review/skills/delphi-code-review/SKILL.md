@@ -8,7 +8,8 @@ description: Structured code review for any Delphi / Object Pascal project (VCL,
 A code review is not a bug counter but a well-founded second opinion: the user wants to know
 where their code stands today, which places will really cause trouble, and what a sensible
 way forward looks like. The result is **always a fully written Markdown file**
-(`CODE-REVIEW.md` or `CODE-REVIEW-<ProjectName>.md`), not just a chat reply - except in the
+(named `CODE-REVIEW` or `CODE-REVIEW-<ProjectName>`, a Markdown file with the extension
+`.md`), not just a chat reply - except in the
 short modes (see "Review modes"). The chat only gets a short summary of the three to five most
 important points and a pointer to the file.
 
@@ -17,9 +18,9 @@ important points and a pointer to the file.
 This skill has two more files in its folder. Read them with the Read tool at these points,
 **in every mode**, and read each in full:
 
-- `categories.md` (in this folder) - the twelve categories with their guiding questions.
+- `categories.txt` (in this folder) - the twelve categories with their guiding questions.
   Read it before phase 2 (pre-commit and single finding: before you check anything).
-- `report-template.md` (in this folder) - the report template, how to write it and the
+- `report-template.txt` (in this folder) - the report template, how to write it and the
   chat reply. Read it before you write the report or the chat reply.
 
 If the conversation was compacted and their content is no longer in front of you, read them
@@ -29,7 +30,7 @@ again before you continue. Never check or write from memory of these files.
 
 Write the report and all chat replies **in the language the user writes in**. If the user
 writes German, the report is German; if English, English. Keep code, identifiers, compiler
-messages and rule names unchanged. File names (`CODE-REVIEW.md`, `CODE-REVIEW-METRICS.csv`)
+messages and rule names unchanged. File names (`CODE-REVIEW`, `CODE-REVIEW-METRICS.csv`)
 stay the same in every language. For the CSV, use the decimal and list separators of the
 user's locale if known (e.g. `;` and `,` for German Excel), otherwise `,` and `.`.
 
@@ -62,8 +63,8 @@ otherwise Full.
 
 | Mode | Trigger | Scope | Result |
 |---|---|---|---|
-| **Full** | Project/unit without earlier report; "complete review" | All categories, all phases, concepts, roadmap | `CODE-REVIEW.md`, detailed |
-| **Delta** | `CODE-REVIEW*.md` exists in the project; "what has changed" | Like Full, but building on the old report (section "Delta review") | New dated report |
+| **Full** | Project/unit without earlier report; "complete review" | All categories, all phases, concepts, roadmap | `CODE-REVIEW` report, detailed |
+| **Delta** | an earlier `CODE-REVIEW` report exists in the project; "what has changed" | Like Full, but building on the old report (section "Delta review") | New dated report |
 | **Pre-commit** | "quick look", "before commit", "quick check", only changed files | Only changed/named files (`git diff --name-only`, `git status` or user input) plus impact analysis; only severity Critical and High; all categories but without metrics, concepts and roadmap; W findings always | Short report in chat (list with locations); file only on request |
 | **Single finding** | "only look at this method/class", a concrete question about one place | Only the named place and its direct callers/callees (`get_call_hierarchy`) | Chat answer with findings and concrete proposal; file only on request |
 
@@ -225,7 +226,7 @@ category 10.
 
 ### Phase 2 - Check by category
 
-First read `categories.md` (in this folder) in full. Then go through each category with its
+First read `categories.txt` (in this folder) in full. Then go through each category with its
 guiding questions. Not every question leads to a
 finding; a category without findings is still mentioned in the report as "checked, nothing
 significant", so the user knows it was looked at.
@@ -259,8 +260,8 @@ checked". In pre-commit mode only for critical findings.
 
 ### Phase 4 - Write report, log metrics, deliver
 
-Read `report-template.md` (in this folder) in full. Write the report following its
-template, save it as `CODE-REVIEW.md` and hand it over.
+Read `report-template.txt` (in this folder) in full. Write the report following its
+template, save it as the Markdown file `CODE-REVIEW` (extension `.md`) and hand it over.
 
 **Metrics history.** Additionally append a line to `CODE-REVIEW-METRICS.csv` in the project
 directory (create the file if missing; header only once):
@@ -275,7 +276,7 @@ in the report as a small table (last three to five rows); once three or more row
 write one sentence about the direction ("complexity is falling, open findings are
 stagnating").
 
-Then the short version in chat, as `report-template.md` describes under "Chat reply after
+Then the short version in chat, as `report-template.txt` describes under "Chat reply after
 delivery".
 
 ---
@@ -296,8 +297,8 @@ If an earlier report exists, the new report builds on it:
    was followed, and - for components - incompatible API changes since the last state.
 4. Done findings are not written out again in the main part, only listed in the status table.
 5. Do not overwrite the old report: save the new report with the date in its name
-   (`CODE-REVIEW-2026-11-11.md`) or, if the user wants, replace `CODE-REVIEW.md` and keep the
-   old one as `CODE-REVIEW-<old date>.md`. Note the reviewed commit hash in the report header
+   (`CODE-REVIEW-2026-11-11`) or, if the user wants, replace `CODE-REVIEW` and keep the
+   old one as `CODE-REVIEW-<old date>`. Note the reviewed commit hash in the report header
    so the next delta review knows its baseline.
 
 ---
