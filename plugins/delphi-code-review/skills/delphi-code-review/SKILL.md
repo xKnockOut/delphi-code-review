@@ -37,7 +37,7 @@ user's locale if known (e.g. `;` and `,` for German Excel), otherwise `,` and `.
 ## Scope and target environment
 
 The skill covers **any Delphi / Object Pascal project**: VCL and FireMonkey (FMX)
-applications, console tools, Windows services, servers and web back ends (WebBroker,
+applications, console tools, Windows services, servers and server back ends (WebBroker,
 DataSnap, RAD Server, DMVCFramework, Horse etc.), DLLs, libraries, components and packages,
 and IDE plugins (OTA). Free Pascal/Lazarus code can be reviewed too; mark checks that are
 Delphi-specific.
@@ -83,10 +83,9 @@ as `ARGUMENTS: …` at the end of this skill) reads as `[mode] [target]`:
 - **Target** (optional) - what to review:
   - a path: file, directory or project file (`src/Core`, `Main.pas`, `MyApp.dproj`)
   - a symbol, mainly for single-finding mode (`TMyGrid.Paint`)
-  - a GitHub repository as `owner/repo`: review the checkout whose `origin` remote matches -
-    the working directory first, then other checkouts available in the session. If there is
-    none, clone it if the session can; if that fails, say so and ask for the path instead of
-    reviewing something else.
+  - a repository name as `owner/repo`: review the local checkout whose `origin` remote
+    matches - the working directory first, then other checkouts available in the session.
+    If there is none, say so and ask for the path instead of reviewing something else.
   - nothing: the project in the working directory
 - Anything after that is free text, for example a focus ("mainly performance", see phase 0).
 
@@ -309,7 +308,7 @@ If an earlier report exists, the new report builds on it:
 |---|---|---|
 | Custom component / package (VCL or FMX) | Streaming (`default`, `Loaded`, `Notification`, `DefineProperties`), design-time behaviour, `protected` API, **API stability and changelog**, XML doc, **installability**, paint performance, **DPI/scaling and styles**, GDI handles [VCL], painting workarounds | Global state in the demo project; "dead" code that is public API; extension points not used in the project |
 | FMX / cross-platform application | Platform-specific code without `{$IFDEF}`, layouts and scaling, styles, UI thread blocking, mobile lifecycle and permissions, per-platform testing | Windows-only polish |
-| Server, service, web back end | Shared state between requests, connection pooling, timeouts, input validation and injection, error responses without internal details, logging, graceful shutdown, service start/stop behaviour | UI topics (none) |
+| Server, service, server back end | Shared state between requests, connection pooling, timeouts, input validation and injection, error responses without internal details, logging, graceful shutdown, service start/stop behaviour | UI topics (none) |
 | Console tool / batch job | Exit codes, error output to stderr, parameter validation, behaviour on partial failure (restartable?), large-data memory use | Architecture depth |
 | Application with forms | Logic in handlers, god forms, resource cleanup, UI blocking, DPI, `ProcessMessages` plasters, **error messages from the user's view**, **configuration storage**, timeouts | Small duplicates in pure UI handlers |
 | Data access layer (dbExpress etc.) | Parameters instead of string SQL, DisableControls, FieldByName, transaction boundaries, connections on exceptions, Close/Open workarounds, connection timeouts, driver deployment | Long SQL constants |

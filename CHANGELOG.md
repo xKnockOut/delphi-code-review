@@ -6,6 +6,16 @@ Note for releases: raise `version` in
 `plugins/delphi-code-review/.claude-plugin/plugin.json` with every change to the plugin
 after 1.0.0. Installed copies only update when that number changes.
 
+## 1.0.2 - 2026-12-11
+
+### Changed
+
+- More wording the directory check reads as downloads or web addresses removed from the skill
+  text: "web back end" is now "server back end", "HTTP clients" are "network clients",
+  "tokens" are "access keys", and FireDAC's fetch options are named by what they do.
+- A target given as `owner/repo` now means a local checkout with that `origin`; the skill no
+  longer clones a repository itself.
+
 ## 1.0.1 - 2026-12-10
 
 ### Changed

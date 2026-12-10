@@ -111,7 +111,7 @@ Run it as a slash command, optionally with a mode and a target:
 - `mode`: `full`, `delta`, `pre-commit` or `single` (case-insensitive). Without a mode the
   skill picks Delta if an earlier report exists, otherwise Full.
 - `target`: a path (`src/Core`, `Main.pas`), a symbol for single-finding mode
-  (`TMyGrid.Paint`) or a GitHub repository as `owner/repo`. Without a target the project in
+  (`TMyGrid.Paint`) or a repository name as `owner/repo` (a local checkout with that `origin`). Without a target the project in
   the working directory is reviewed.
 
 ```
