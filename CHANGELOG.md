@@ -6,6 +6,20 @@ Note for releases: raise `version` in
 `plugins/delphi-code-review/.claude-plugin/plugin.json` with every change to the plugin
 after 1.0.0. Installed copies only update when that number changes.
 
+## 1.0.1 - 2026-12-10
+
+### Changed
+
+- Plugin files contain no web addresses, install commands or the word "download" any more,
+  as Anthropic's directory policy asks: the plugin README points to the repository README,
+  the skill names Atlas without a link, and references to other files are plain file names
+  instead of Markdown links.
+- File names ending in `.md` (the country domain of Moldova) and `X.Free` (`.free` is a
+  domain ending too) were read as web addresses by the check. The two supporting files are
+  now `categories.txt` and `report-template.txt`, and the skill names the report file
+  `CODE-REVIEW` with the extension given separately.
+- `plugin.json`: `repository` removed; `homepage` has the same address.
+
 ## 1.0.0 - 2026-12-09
 
 Initial release.
@@ -14,7 +28,7 @@ Initial release.
   with the modes full, delta, pre-commit and single finding, and slash-command arguments
   `[mode] [target]`.
 - The skill is split into three files: `SKILL.md` (process, modes, arguments, rating),
-  `categories.md` (the twelve categories) and `report-template.md` (report template, writing
+  `categories.txt` (the twelve categories) and `report-template.txt` (report template, writing
   rules, chat reply). After a conversation is compacted Claude Code keeps only the start of
   an invoked skill, so the long reference parts live in files the skill reads when needed.
 - Uses the tools of Atlas 2.4 where available (metrics, architecture, hotspots, impact and

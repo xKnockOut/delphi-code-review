@@ -338,7 +338,7 @@ bug, it reappears elsewhere, and later nobody dares to remove them.
   Especially: empty `except` blocks, `except end;`, `on E: EAccessViolation`.
 - `if Assigned(X)` checks where `X` should always be assigned by design - the check hides a
   lifetime or ordering bug.
-- `if X <> nil then X.Free` or `FreeAndNil` as protection against double free instead of
+- Freeing `X` only after an `if X <> nil` check, or `FreeAndNil`, as protection against double free instead of
   clarifying ownership.
 - `Sleep(...)`, `Application.ProcessMessages`, `Repaint` or `Update` as a means to make "it
   work" - sign of timing, reentrancy or threading problems.
