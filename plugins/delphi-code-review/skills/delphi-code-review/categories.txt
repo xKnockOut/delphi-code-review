@@ -472,9 +472,10 @@ test, make a targeted change in the code under test (invert a condition, change 
 value, comment out a line), build and run the tests, revert the change immediately. With
 Atlas, `get_mutants` names suitable changes for a unit or routine, and `build_project` plus
 `run_tests` build and run the tests; one mutant at a time, each reverted before the next. If the
-test stays green, it is demonstrably ineffective. Check `git status` first - with
-uncommitted changes do not run the probe, report as "assumption" only. Always revert with
-`git checkout -- <file>` and verify the revert (`git status`). Without a repository or
+test stays green, it is demonstrably ineffective. First make sure the working tree has
+no uncommitted changes - otherwise do not run the probe, report as "assumption" only. Always
+restore the file from version control afterwards and verify that the working tree is clean
+again. Without a repository or
 without the ability to build, the probe is skipped; this is listed in the appendix under
 "not checked".
 
@@ -564,7 +565,7 @@ build, install and maintain the project.
 - **Changelog**: present, maintained, marking incompatible changes?
 - **Naming is documentation**: methods whose name does not say what they do (`DoIt`,
   `Process2`, `Temp`), unexplained abbreviations, inconsistent prefixes (`F`, `A`, `L` for
-  fields/arguments/locals - check against `atlas://conventions`).
+  fields/arguments/locals - check against the project's Atlas conventions).
 
 ### 12. Improvement proposals with concept
 

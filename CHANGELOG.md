@@ -6,6 +6,14 @@ Note for releases: raise `version` in
 `plugins/delphi-code-review/.claude-plugin/plugin.json` with every change to the plugin
 after 1.0.0. Installed copies only update when that number changes.
 
+## 1.0.3 - 2026-12-11
+
+### Changed
+
+- The skill names Atlas's conventions resource by its name instead of by its address with
+  a scheme (which the directory check reads as a web address).
+- Version control steps are described in words instead of as shell command lines.
+
 ## 1.0.2 - 2026-12-11
 
 ### Changed
